@@ -1,0 +1,33 @@
+/* Landing page: header, entrance motion and the practice-question choices. */
+.landing-header { height: 60px; }
+.landing-header nav a:hover { color: var(--ink); }
+.landing-menu nav a { padding: 10px 12px; border-radius: 8px; }
+.landing-menu nav a:hover { background: var(--surface-2); }
+.landing-menu summary::-webkit-details-marker { display: none; }
+.landing-menu summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.lp-skip { position: absolute; z-index: 60; left: 1rem; top: -4rem; padding: 10px 14px; background: var(--bg); color: var(--ink); border: 2px solid var(--red); border-radius: 8px; }
+.lp-skip:focus { top: 12px; }
+
+/* Choices in the live question */
+.lp-choice { background: var(--bg); border-color: var(--line); color: var(--ink); transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out); }
+.lp-choice[data-state="idle"]:hover { background: var(--red-50); border-color: var(--red-200); }
+.lp-choice:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.lp-choice[data-state="right"] { background: var(--ok-50); border-color: var(--ok); color: var(--ink); }
+.lp-choice[data-state="wrong"] { background: var(--bad-50); border-color: var(--bad); color: var(--ink); }
+.lp-choice[data-state="off"] { opacity: .6; }
+.lp-choice:disabled { cursor: default; }
+
+/* Entrance motion: only applies once the page has hydrated and the block is below the fold. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) .lp-in { animation: lp-up 600ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  html:not(.reduce-motion) .lp-reveal[data-reveal="pending"] { opacity: 0; transform: translateY(18px); }
+  html:not(.reduce-motion) .lp-reveal[data-reveal="in"] { opacity: 1; transform: none; transition: opacity 560ms var(--ease-out) var(--d, 0ms), transform 560ms var(--ease-out) var(--d, 0ms); }
+  html:not(.reduce-motion) .lp-reveal[data-reveal="pending"] .lp-stagger { opacity: 0; transform: translateY(14px); }
+  html:not(.reduce-motion) .lp-reveal[data-reveal="in"] .lp-stagger { opacity: 1; transform: none; transition: opacity 520ms var(--ease-out) calc(var(--i, 0) * 80ms), transform 520ms var(--ease-out) calc(var(--i, 0) * 80ms); }
+  html:not(.reduce-motion) .lp-reveal[data-reveal="in"] .lp-bar { animation: bar-grow 900ms var(--ease-out) both; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .lp-lift { transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out); }
+  .lp-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
+}
+@keyframes lp-up { from { opacity: 0; transform: translateY(16px); } }
